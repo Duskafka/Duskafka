@@ -6,6 +6,12 @@ on:
   schedule:
     # 매일 00:00 UTC (한국 시간 오전 9시)에 실행
     - cron: "0 0 * * *" 
+  # 카드 스크립트나 이 workflow가 바뀌면 바로 다시 생성
+  push:
+    branches: [main]
+    paths:
+      - scripts/stats_card.py
+      - .github/workflows/snake.yml
   # 수동으로 실행할 수 있도록 허용
   workflow_dispatch: 
 
@@ -28,10 +34,18 @@ jobs:
           
           # 생성할 파일 목록 및 옵션 설정
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=#ff9e64&color_dots=#ebedf0,#e3d5f7,#c7a4e8,#d9739b,#f2545b
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff9e64&color_dots=#161b22,#2f2a55,#5b3a78,#a8497a,#f7768e
 
-      - name: 3. Push to Output Branch
+      - name: 3. Generate GitHub Stats Card
+        # 실패하면 배포하지 않으므로 이전 카드가 그대로 남음
+        run: |
+          python3 scripts/stats_card.py --check
+          python3 scripts/stats_card.py dist/stats.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 4. Push to Output Branch
         # SVG 파일을 'output'이라는 별도의 브랜치에 커밋하여 main 브랜치를 깔끔하게 유지
         uses: crazy-max/ghaction-github-pages@v3
         with:
