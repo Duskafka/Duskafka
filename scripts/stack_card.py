@@ -2,6 +2,7 @@
 """Render the tech stack card shown in the profile README (stdlib only).
 
 Edit STACK, run this script, and commit the two SVGs it writes to assets/.
+Then run light_card.py on both SVGs and commit the light versions too.
 
 Usage:
   stack_card.py           download the logos and write assets/stack.svg and assets/stack-narrow.svg

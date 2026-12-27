@@ -64,6 +64,12 @@ jobs:
             done
           }
 
+      - name: 4-1. Generate Light Theme Cards
+        # 완성된 어두운 카드의 색만 바꿔 *-light.svg를 만듦. 모르는 색이 있으면 배포하지 않음
+        run: |
+          python3 scripts/light_card.py --check
+          python3 scripts/light_card.py dist/stats.svg dist/velog.svg dist/velog-narrow.svg dist/github-snake-dark.svg
+
       - name: 5. Push to Output Branch
         # SVG 파일을 'output'이라는 별도의 브랜치에 커밋하여 main 브랜치를 깔끔하게 유지
         uses: crazy-max/ghaction-github-pages@v3
