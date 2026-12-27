@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/stats_card.py
+      - scripts/**
       - .github/workflows/snake.yml
   # 수동으로 실행할 수 있도록 허용
   workflow_dispatch: 
@@ -45,7 +45,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 4. Push to Output Branch
+      - name: 4. Generate Velog Card
+        id: velog
+        # 실패하면 이전 카드를 그대로 배포하고, 마지막 단계에서 workflow를 실패로 표시
+        run: |
+          python3 scripts/velog_card.py --check
+          python3 scripts/velog_card.py dist/velog.svg || {
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            curl -fsSo dist/velog.svg "https://raw.githubusercontent.com/${{ github.repository }}/output/velog.svg"
+          }
+
+      - name: 5. Push to Output Branch
         # SVG 파일을 'output'이라는 별도의 브랜치에 커밋하여 main 브랜치를 깔끔하게 유지
         uses: crazy-max/ghaction-github-pages@v3
         with:
@@ -54,3 +64,9 @@ jobs:
         env:
           # 저장소 쓰기 권한을 위해 GITHUB_TOKEN 사용
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 6. Report Velog Failure
+        if: steps.velog.outputs.failed == 'true'
+        run: |
+          echo "::error::Velog 카드를 만들지 못해 이전 카드를 유지했습니다. 4번 단계의 로그를 확인하세요."
+          exit 1

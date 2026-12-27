@@ -18,6 +18,8 @@ from xml.sax.saxutils import escape
 
 FONT = "font-family=\"'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif\""
 LANGUAGE_COLORS = ["#ff9e64", "#f7768e", "#bb9af7", "#7aa2f7"]
+DUSK = ('<linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#ff9e64"/>'
+        '<stop offset=".5" stop-color="#f7768e"/><stop offset="1" stop-color="#bb9af7"/></linearGradient>')
 
 
 def graphql(query, **variables):
@@ -113,9 +115,8 @@ def render(days, pull_requests, languages, today):
                       text(legend_x + 12, 457.5, label, 12, "#a9b1d6")]
             legend_x += width + 6
 
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480"><defs>'
-            '<linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#ff9e64"/>'
-            '<stop offset=".5" stop-color="#f7768e"/><stop offset="1" stop-color="#bb9af7"/></linearGradient>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">'
+            f'<defs>{DUSK}'
             '<clipPath id="bar"><rect x="30" y="425" width="340" height="10" rx="5"/></clipPath></defs>'
             '<rect x=".5" y=".5" width="399" height="479" rx="14" fill="#1a1b27" stroke="#2f334d"/>'
             '<rect x="30" y="425" width="340" height="10" rx="5" fill="#3b4261"/>'
