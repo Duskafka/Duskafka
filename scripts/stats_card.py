@@ -16,6 +16,7 @@ from pathlib import Path
 from xml.dom import minidom
 from xml.sax.saxutils import escape
 
+PAD = 24  # space between a card edge and its content, shared by all cards
 FONT = "font-family=\"'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif\""
 LANGUAGE_COLORS = ["#ff9e64", "#f7768e", "#bb9af7", "#7aa2f7"]
 DUSK = ('<linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stop-color="#ff9e64"/>'
@@ -85,41 +86,42 @@ def text(x, y, content, size, fill, extra=""):
 
 def render(days, pull_requests, languages, today):
     longest, current = streaks(days, today)
-    parts = [text(30, 46, "GitHub", 22, "#7aa2f7", 'font-weight="600"')]
+    right = 400 - PAD
+    parts = [text(PAD, 46, "GitHub", 22, "#7aa2f7", 'font-weight="600"')]
 
     numbers = [(f"{sum(days.values()):,}", "총 기여"), (f"{longest:,}일", "최장 연속 기여"),
                (f"{pull_requests:,}", "Pull Requests"), (f"{current:,}일", "현재 연속 기여")]
     for i, (number, label) in enumerate(numbers):
-        x, y = 30 + 182 * (i % 2), 98 + 76 * (i // 2)
+        x, y = PAD + 182 * (i % 2), 98 + 76 * (i // 2)
         parts += [text(x, y, number, 36, "#ffffff", 'font-weight="700"'), text(x, y + 23, label, 15, "#a9b1d6")]
 
-    parts += ['<path d="M30 220H370M30 388H370" stroke="#2f334d"/>', text(30, 248, "최근 12개월 기여", 15, "#7aa2f7")]
+    parts += [f'<path d="M{PAD} 220H{right}M{PAD} 388H{right}" stroke="#2f334d"/>', text(PAD, 248, "최근 12개월 기여", 15, "#7aa2f7")]
     months = last_12_months(days, today)
     peak = max(count for _, count in months) or 1
     for i, (month, count) in enumerate(months):
-        x, height = 30 + 29.2 * i, max(4, 92 * count / peak)
+        x, height = PAD + (right - PAD - 19) / 11 * i, max(4, 92 * count / peak)
         parts += [f'<rect x="{x:.1f}" y="{354 - height:.1f}" width="19" height="{height:.1f}" rx="4" fill="url(#dusk)"/>',
                   text(x + 9.5, 372, str(month), 12, "#7f88b3", 'text-anchor="middle"')]
 
-    parts.append(text(30, 413, "커밋 언어 비율", 15, "#7aa2f7"))
+    parts.append(text(PAD, 413, "커밋 언어 비율", 15, "#7aa2f7"))
     total = sum(languages.values()) or 1
-    x = legend_x = 30
+    x = legend_x = PAD
     for (name, commits), color in zip(Counter(languages).most_common(len(LANGUAGE_COLORS)), LANGUAGE_COLORS):
         share = commits / total
-        parts.append(f'<rect x="{x:.1f}" y="425" width="{340 * share:.1f}" height="10" fill="{color}" clip-path="url(#bar)"/>')
-        x += 340 * share
+        parts.append(f'<rect x="{x:.1f}" y="425" width="{(right - PAD) * share:.1f}" height="10" fill="{color}" clip-path="url(#bar)"/>')
+        x += (right - PAD) * share
         label = f"{name} {share:.0%}" if share >= .01 else f"{name} <1%"
         width = 16 + 7.2 * len(label)
-        if legend_x + width <= 376:
+        if legend_x + width <= right + 6:
             parts += [f'<circle cx="{legend_x + 4:.1f}" cy="453" r="4" fill="{color}"/>',
                       text(legend_x + 12, 457.5, label, 12, "#a9b1d6")]
             legend_x += width + 6
 
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">'
             f'<defs>{DUSK}'
-            '<clipPath id="bar"><rect x="30" y="425" width="340" height="10" rx="5"/></clipPath></defs>'
+            f'<clipPath id="bar"><rect x="{PAD}" y="425" width="{right - PAD}" height="10" rx="5"/></clipPath></defs>'
             '<rect x=".5" y=".5" width="399" height="479" rx="14" fill="#1a1b27" stroke="#2f334d"/>'
-            '<rect x="30" y="425" width="340" height="10" rx="5" fill="#3b4261"/>'
+            f'<rect x="{PAD}" y="425" width="{right - PAD}" height="10" rx="5" fill="#3b4261"/>'
             f'{"".join(parts)}</svg>\n')
 
 

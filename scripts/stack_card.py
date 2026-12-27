@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 from xml.dom import minidom
 
-from stats_card import text
+from stats_card import PAD, text
 from velog_card import text_width
 
 # (topic, color, [(technology, icon)]). An icon is a key of DRAWN or a simple-icons slug.
@@ -73,14 +73,14 @@ def rows(items, room, gap):
 def render(logos, narrow=False):
     """Draw every topic as a lane with its technologies on it as messages."""
     if narrow:
-        card, start, first, room, gap = 400, 20, 32, 324, 8
+        card, start, first, room, gap = 400, PAD, 36, 316, 8
     else:
         card, start, first, room, gap = 970, 112, 128, 770, 12
-    end = card - 32 if not narrow else card - 20
+    end = card - PAD - 1
 
     parts, y, lane = [], 24, 0
     for topic, color, items in STACK:
-        parts.append(f'<text x="{20 if narrow else 26}" y="{y + (12 if narrow else 22)}" font-size="{14 if narrow else 13}" '
+        parts.append(f'<text x="{PAD}" y="{y + (12 if narrow else 22)}" font-size="{14 if narrow else 13}" '
                      f'fill="{color}" font-family="ui-monospace,Consolas,Menlo,monospace">{topic}</text>')
         y += 24 if narrow else 0
         for row in rows(items, room, gap):
@@ -118,7 +118,7 @@ def check():
     names = [name for _, _, items in STACK for name, _ in items]
     assert len(names) == len(set(names)), "duplicate technology"
     fake_logos = dict.fromkeys(icon_names(), "M0 0h24v24H0Z")
-    for narrow, limit in ((False, 938), (True, 380)):
+    for narrow, limit in ((False, 945), (True, 375)):
         svg = render(fake_logos, narrow)
         assert all(f">{name}</text>" in svg for name in names)
         chips = re.findall(r'<rect x="([\d.]+)" y="\d+" width="([\d.]+)" height="34"', svg)

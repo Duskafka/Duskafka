@@ -17,7 +17,7 @@ from pathlib import Path
 from unicodedata import east_asian_width
 from xml.dom import minidom
 
-from stats_card import DUSK, text
+from stats_card import DUSK, PAD, text
 
 API = "https://v3.velog.io/graphql"  # undocumented; the workflow keeps the previous card if it changes
 USERNAME = "duskafka"
@@ -62,10 +62,10 @@ def korean_date(timestamp):
 
 
 def render(posts, tags, total, width=560):
-    right = width - 30
-    parts = [text(30, 46, "Velog", 22, "#7aa2f7", 'font-weight="600"'),
+    right = width - PAD
+    parts = [text(PAD, 46, "Velog", 22, "#7aa2f7", 'font-weight="600"'),
              text(right, 46, f"velog.io/@{USERNAME} →", 14, "#7f88b3", 'text-anchor="end"'),
-             text(30, 98, f"{total:,}", 36, "#ffffff", 'font-weight="700"'), text(30, 121, "작성한 글", 15, "#a9b1d6")]
+             text(PAD, 98, f"{total:,}", 36, "#ffffff", 'font-weight="700"'), text(PAD, 121, "작성한 글", 15, "#a9b1d6")]
 
     x, y = 150, 70
     for tag in tags:
@@ -79,13 +79,13 @@ def render(posts, tags, total, width=560):
                   text(x + tag_width / 2, y + 16.5, label, 13, "#bb9af7", 'text-anchor="middle"')]
         x += tag_width + 7
 
-    parts += [f'<path d="M30 146H{right}" stroke="#2f334d"/>', text(30, 174, "최근 글", 15, "#7aa2f7")]
+    parts += [f'<path d="M{PAD} 146H{right}" stroke="#2f334d"/>', text(PAD, 174, "최근 글", 15, "#7aa2f7")]
     for i, post in enumerate(posts[:POSTS]):
         y = 194 + 54 * i
         details = "  ".join([korean_date(post["released_at"]), *(f"#{tag}" for tag in post["tags"])])
-        parts += [f'<rect x="30" y="{y}" width="4" height="40" rx="2" fill="url(#dusk)"/>',
-                  text(46, y + 16, fit(post["title"], 17, right - 46), 17, "#ffffff", 'font-weight="600"'),
-                  text(46, y + 36, fit(details, 13, right - 46), 13, "#7f88b3")]
+        parts += [f'<rect x="{PAD}" y="{y}" width="4" height="40" rx="2" fill="url(#dusk)"/>',
+                  text(PAD + 16, y + 16, fit(post["title"], 17, right - PAD - 16), 17, "#ffffff", 'font-weight="600"'),
+                  text(PAD + 16, y + 36, fit(details, 13, right - PAD - 16), 13, "#7f88b3")]
 
     card = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 480">'
             f'<defs>{DUSK}</defs>'
@@ -108,7 +108,7 @@ def check():
     for width in (560, NARROW):
         card = render([post], [{"name": "태그" * n, "posts_count": n} for n in range(9, 0, -1)], 1, width)
         pills = re.findall(r'<rect x="([\d.]+)" y="\d+" width="([\d.]+)" height="24"', card)
-        assert pills and all(float(x) + float(pill) <= width - 30 for x, pill in pills), "a tag leaves the card"
+        assert pills and all(float(x) + float(pill) <= width - PAD for x, pill in pills), "a tag leaves the card"
     print("ok")
 
 
