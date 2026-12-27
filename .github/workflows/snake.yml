@@ -34,8 +34,13 @@ jobs:
           
           # 생성할 파일 목록 및 옵션 설정
           outputs: |
-            dist/github-snake.svg?color_snake=#ff9e64&color_dots=#ebedf0,#e3d5f7,#c7a4e8,#d9739b,#f2545b
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff9e64&color_dots=#161b22,#2f2a55,#5b3a78,#a8497a,#f7768e
+
+      - name: 2-1. Put the Snake on a Card
+        # 다른 카드와 같은 배경과 테두리. 넣지 못하면 배포하지 않으므로 이전 그림이 그대로 남음
+        run: |
+          sed -i 's|</style>|&<rect x="-15.5" y="-31.5" width="100%" height="100%" style="width:calc(100% - 1px);height:calc(100% - 1px)" rx="15" fill="#1a1b27" stroke="#2f334d"/>|' dist/github-snake-dark.svg
+          grep -q '<rect x="-15.5"' dist/github-snake-dark.svg
 
       - name: 3. Generate GitHub Stats Card
         # 실패하면 배포하지 않으므로 이전 카드가 그대로 남음
