@@ -33,7 +33,7 @@
 
 <sub>Aetheria 프로젝트의 로컬 Docker · Testcontainers 측정 결과입니다. 카드를 누르면 측정 조건과 한계를 볼 수 있습니다.</sub>
 
-<a href="https://velog.io/@duskafka"><img width="56%" src="https://velo-card.profilecard.workers.dev/api?name=duskafka&theme=tokyonight" alt="Velog 프로필과 최근 게시글" /></a>
+<a href="https://velog.io/@duskafka"><img width="56%" src="https://raw.githubusercontent.com/Duskafka/Duskafka/output/velog.svg" alt="Velog 전체 글 수, 자주 쓴 태그, 최근 글 5개" /></a>
 <img width="40%" src="https://raw.githubusercontent.com/Duskafka/Duskafka/output/stats.svg" alt="GitHub 기여, Pull Request, 연속 기여, 커밋 언어 비율" />
 
 <picture>
