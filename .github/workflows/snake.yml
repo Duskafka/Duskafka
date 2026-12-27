@@ -50,9 +50,11 @@ jobs:
         # 실패하면 이전 카드를 그대로 배포하고, 마지막 단계에서 workflow를 실패로 표시
         run: |
           python3 scripts/velog_card.py --check
-          python3 scripts/velog_card.py dist/velog.svg || {
+          python3 scripts/velog_card.py dist/velog.svg dist/velog-narrow.svg || {
             echo "failed=true" >> "$GITHUB_OUTPUT"
-            curl -fsSo dist/velog.svg "https://raw.githubusercontent.com/${{ github.repository }}/output/velog.svg"
+            for card in velog.svg velog-narrow.svg; do
+              curl -fsSo "dist/$card" "https://raw.githubusercontent.com/${{ github.repository }}/output/$card"
+            done
           }
 
       - name: 5. Push to Output Branch
