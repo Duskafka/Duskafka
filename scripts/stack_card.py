@@ -105,8 +105,7 @@ def render(logos, narrow=False):
     icons = "".join(f'<path id="{name}" d="{DRAWN.get(name) or logos[name]}"/>' for name in icon_names())
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {card} {height}">'
            f'<style>.dot{{animation:flow {5 if narrow else 9}s linear infinite}}'
-           f'@keyframes flow{{to{{transform:translateX({end - start}px)}}}}'
-           '@media(prefers-reduced-motion:reduce){.dot{animation:none;opacity:0}}</style>'
+           f'@keyframes flow{{to{{transform:translateX({end - start}px)}}}}</style>'
            f'<defs>{icons}</defs>'
            f'<rect x=".5" y=".5" width="{card - 1}" height="{height - 1}" rx="14" fill="#1a1b27" stroke="#2f334d"/>'
            f'{"".join(parts)}</svg>\n')
