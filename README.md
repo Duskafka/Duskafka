@@ -12,8 +12,6 @@
 
 <a href="https://velog.io/@duskafka"><picture><source media="(max-width: 600px)" width="100%" srcset="https://raw.githubusercontent.com/Duskafka/Duskafka/output/velog-narrow.svg" /><img width="57.86%" src="https://raw.githubusercontent.com/Duskafka/Duskafka/output/velog.svg" alt="Velog 전체 글 수, 자주 쓴 태그, 최근 글 5개" /></picture></a><picture><source media="(max-width: 600px)" width="0" srcset="./assets/gap.svg" /><img width="0.8%" src="./assets/gap.svg" alt="" /></picture><picture><source media="(max-width: 600px)" width="100%" srcset="https://raw.githubusercontent.com/Duskafka/Duskafka/output/stats.svg" /><img width="41.33%" src="https://raw.githubusercontent.com/Duskafka/Duskafka/output/stats.svg" alt="GitHub 기여, Pull Request, 연속 기여, 커밋 언어 비율" /></picture>
 
-<!--
 <img width="100%" src="https://raw.githubusercontent.com/Duskafka/Duskafka/output/github-snake-dark.svg" alt="잔디를 먹는 뱀" />
--->
 
 </div>
